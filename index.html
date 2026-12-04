@@ -63,13 +63,13 @@
       /* タップ領域は見た目ではなく触れる範囲で確保する：各アイコン88px幅・高さ88px以上、間隔は8px以上 */
       .icons {
         position: absolute;
-        top: 10px;
+        top: 8px;
         left: 8px;
         display: grid;
-        grid-template-columns: repeat(2, 88px);
+        grid-template-columns: repeat(3, 96px);
         grid-auto-rows: min-content;
         column-gap: 8px;
-        row-gap: 10px;
+        row-gap: 8px;
         z-index: 3;
       }
       .icon {
@@ -78,8 +78,8 @@
         align-items: center;
         justify-content: flex-start;
         gap: 4px;
-        width: 88px;
-        min-height: 88px;
+        width: 96px;
+        min-height: 84px;
         padding: 8px 2px 6px;
         background: none;
         border: 1px dotted transparent;
@@ -87,16 +87,27 @@
         font-family: inherit;
       }
       .icon.col2 { grid-column: 2; }
-      /* 配置は明示する：左列は上から プロフィール／ガイドライン／リンク／プロンプト／ひとりごと。
-         ガイドラインはプロフィールの真下に置く。右列は お知らせ／ゴミ箱 のみで、
-         それ以下を右列に置くと Hello! ウィンドウにラベルが隠れるため空けておく */
+      /* 配置は明示する。以前は左列に5段積みで、5段目の「ひとりごと」が
+         Safari 100%表示ではタスクバーと右下のアンバーに隠れて見えなくなった。
+         そのため左列は4段までに抑え、「ひとりごと」は最上段の3列目へ移した。
+         上段は Hello! ウィンドウ（top:33%）より上にあり、ラベルが隠れることはない。
+         左列：プロフィール／ガイドライン／リンク／プロンプト（ガイドラインはプロフィールの真下）。
+         中列：お知らせ／ゴミ箱 のみで、それ以下は Hello! ウィンドウに隠れるため空けておく。
+         右列：ひとりごと（最上段のみ）。それ以下は Hello! ウィンドウとアンバーの場所なので空けておく */
       .icons .icon:nth-child(1) { grid-column: 1; grid-row: 1; } /* プロフィール */
       .icons .icon:nth-child(7) { grid-column: 1; grid-row: 2; } /* ガイドライン */
       .icons .icon:nth-child(3) { grid-column: 1; grid-row: 3; } /* リンク */
       .icons .icon:nth-child(5) { grid-column: 1; grid-row: 4; } /* プロンプト */
-      .icons .icon:nth-child(6) { grid-column: 1; grid-row: 5; } /* ひとりごと */
+      .icons .icon:nth-child(6) { grid-column: 3; grid-row: 1; } /* ひとりごと */
       .icons .icon:nth-child(2) { grid-column: 2; grid-row: 1; } /* お知らせ */
       .icons .icon:nth-child(4) { grid-column: 2; grid-row: 2; } /* ゴミ箱 */
+      /* 画面の高さが低い端末（Safariのツールバー表示時など）ではさらに詰めて、
+         4段目までがタスクバーより上に収まるようにする */
+      @media (max-height: 640px) {
+        .icons { row-gap: 4px; }
+        .icon { min-height: 76px; padding-top: 6px; padding-bottom: 4px; }
+        .icon svg { width: 40px; height: 40px; }
+      }
       .icon svg {
         width: 48px;
         height: 48px;
