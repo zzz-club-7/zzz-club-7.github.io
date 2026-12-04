@@ -60,16 +60,16 @@
       }
 
       /* ---------- デスクトップアイコン（ナビゲーション） ---------- */
-      /* タップ領域は見た目ではなく触れる範囲で確保する：各アイコン88px幅・高さ88px以上、間隔は8px以上 */
+      /* タップ領域は見た目ではなく触れる範囲で確保する：各アイコン96px幅・高さ70px（44px基準は満たす）、列間隔は8px */
       .icons {
         position: absolute;
-        top: 8px;
+        top: 6px;
         left: 8px;
         display: grid;
-        grid-template-columns: repeat(3, 96px);
+        grid-template-columns: repeat(2, 96px);
         grid-auto-rows: min-content;
         column-gap: 8px;
-        row-gap: 8px;
+        row-gap: 4px;
         z-index: 3;
       }
       .icon {
@@ -77,40 +77,34 @@
         flex-direction: column;
         align-items: center;
         justify-content: flex-start;
-        gap: 4px;
+        gap: 2px;
         width: 96px;
-        min-height: 84px;
-        padding: 8px 2px 6px;
+        min-height: 70px;
+        padding: 4px 2px 2px;
         background: none;
         border: 1px dotted transparent;
         cursor: pointer;
         font-family: inherit;
       }
       .icon.col2 { grid-column: 2; }
-      /* 配置は明示する。以前は左列に5段積みで、5段目の「ひとりごと」が
-         Safari 100%表示ではタスクバーと右下のアンバーに隠れて見えなくなった。
-         そのため左列は4段までに抑え、「ひとりごと」は最上段の3列目へ移した。
-         上段は Hello! ウィンドウ（top:33%）より上にあり、ラベルが隠れることはない。
-         左列：プロフィール／ガイドライン／リンク／プロンプト（ガイドラインはプロフィールの真下）。
-         中列：お知らせ／ゴミ箱 のみで、それ以下は Hello! ウィンドウに隠れるため空けておく。
-         右列：ひとりごと（最上段のみ）。それ以下は Hello! ウィンドウとアンバーの場所なので空けておく */
+      /* 配置は明示する。元の自然な並びに戻す：2列構成。
+         左列：プロフィール／ガイドライン／リンク／プロンプト／ひとりごと の5つを上から並べる。
+         右列：お知らせ／ゴミ箱 の2つのみ。それ以下は Hello! ウィンドウの場所なので空けておく。
+         左列の5段目（ひとりごと）が Safari 拡大率100%でも隠れないよう、
+         行の高さと間隔は画面の高さに関わらず常に詰めた寸法にする：
+         1段70px × 5段 + 間隔4px × 4 = 366px で、上端6pxからでも
+         タスクバーと右下のアンバーより十分上に収まる。
+         左列は Hello! ウィンドウ（右寄り）とは横方向で重ならない */
       .icons .icon:nth-child(1) { grid-column: 1; grid-row: 1; } /* プロフィール */
       .icons .icon:nth-child(7) { grid-column: 1; grid-row: 2; } /* ガイドライン */
       .icons .icon:nth-child(3) { grid-column: 1; grid-row: 3; } /* リンク */
       .icons .icon:nth-child(5) { grid-column: 1; grid-row: 4; } /* プロンプト */
-      .icons .icon:nth-child(6) { grid-column: 3; grid-row: 1; } /* ひとりごと */
+      .icons .icon:nth-child(6) { grid-column: 1; grid-row: 5; } /* ひとりごと */
       .icons .icon:nth-child(2) { grid-column: 2; grid-row: 1; } /* お知らせ */
       .icons .icon:nth-child(4) { grid-column: 2; grid-row: 2; } /* ゴミ箱 */
-      /* 画面の高さが低い端末（Safariのツールバー表示時など）ではさらに詰めて、
-         4段目までがタスクバーより上に収まるようにする */
-      @media (max-height: 640px) {
-        .icons { row-gap: 4px; }
-        .icon { min-height: 76px; padding-top: 6px; padding-bottom: 4px; }
-        .icon svg { width: 40px; height: 40px; }
-      }
       .icon svg {
-        width: 48px;
-        height: 48px;
+        width: 40px;
+        height: 40px;
         display: block;
         shape-rendering: crispEdges;
         image-rendering: pixelated;
