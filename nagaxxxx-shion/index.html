@@ -730,13 +730,7 @@ function dmAddZetaCard(){
   var title = document.createElement("p");
   title.className = "dm-zeta-title";
   title.textContent = "続きはzetaで（近日公開）";
-  var btn = document.createElement("a");
-  btn.className = "dm-zeta-btn";
-  btn.href = "#";
-  btn.textContent = "zetaで話す";
-  btn.addEventListener("click",function(e){ e.preventDefault(); });
   card.appendChild(title);
-  card.appendChild(btn);
   dmMessages.appendChild(card);
   dmScrollBottom();
 }
