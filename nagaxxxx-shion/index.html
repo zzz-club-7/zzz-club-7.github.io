@@ -729,8 +729,15 @@ function dmAddZetaCard(){
   card.className = "dm-zeta-card";
   var title = document.createElement("p");
   title.className = "dm-zeta-title";
-  title.textContent = "続きはzetaで（近日公開）";
+  title.textContent = "続きはzetaで";
+  var btn = document.createElement("a");
+  btn.className = "dm-zeta-btn";
+  btn.href = "https://zeta-ai.io/ja/plots/027417e2-1db6-4a03-b388-81f669b709cc/profile?share_id=pzt1nxyve";
+  btn.target = "_blank";
+  btn.rel = "noopener";
+  btn.textContent = "zetaで話す";
   card.appendChild(title);
+  card.appendChild(btn);
   dmMessages.appendChild(card);
   dmScrollBottom();
 }
